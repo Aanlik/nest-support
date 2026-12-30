@@ -1,29 +1,280 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-active-lang="zh">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="巢集如何在设备上保存记录、处理权限、购买、同步与备份。">
-<title>隐私政策 · 巢集</title>
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="物刻（Wuke）隐私政策：不收集个人数据、无广告无追踪、默认纯本机存储，可选个人 Apple 私有 iCloud 同步。">
+<title>隐私政策 · 物刻 Wuke</title>
 <link rel="icon" href="mark.png">
 <link rel="stylesheet" href="site.css">
 </head>
-<body><main>
-<header>
-<a class="brand" href="./"><img src="mark.png" alt="" width="36" height="36">巢集</a>
-<nav aria-label="相关页面"><a href="./">技术支持</a></nav>
-</header>
-<div class="hero">
-<h1>隐私政策</h1>
-<p>巢集不要求注册，不放广告，也不追踪你在其他 App 中的活动。下面说明数据存在哪儿，以及哪些操作会用到外部服务。</p>
-</div>
-<section><h2>记录默认保存在设备上</h2><p>物品、心愿、使用记录、照片和凭证默认保存在设备上。识别照片里的文字、给图片抠图都在本机完成。巢集没有自建服务器，不会把这些内容上传给开发者。</p></section>
-<section><h2>权限由你控制</h2><p>相机、选照片、提醒和身份验证只用于你使用的相关功能。巢集只接收系统验证结果，不获取面容或指纹数据。你可以在系统设置中管理权限。</p></section>
-<section><h2>小组件与分享</h2><p>主应用和扩展通过设备上的系统共享容器传递小组件摘要、计次和分享草稿。隐藏记录不进入小组件。分享草稿可在应用内保存或丢弃。</p></section>
-<section><h2>购买和恢复由 Apple 处理</h2><p>查看商品、购买和恢复购买会使用 App Store 服务。巢集通过 StoreKit 核验解锁状态，不读取银行卡信息。恢复购买不会恢复本机数据。</p></section>
-<section><h2>联网由操作触发</h2><p>打开你保存的网址时，巢集把链接交给浏览器。若使用支持 iCloud 的版本，点「检查 iCloud 连接」会联系 Apple；主动开启同步后，记录和附件才进入你的私有 iCloud 空间。手动比较会读取云端资料，确认后按所选方向同步。启用自动同步后，App 在前台会定期检查更改。关闭同步不会删除本机记录或已同步副本。</p></section>
-<section><h2>备份由你保管</h2><p>覆盖前，执行操作的设备会保存被替换版本，含隐藏记录、照片及凭证。最近三份备份保存在本机，验证身份后可在「数据管理 → 覆盖前备份」恢复或删除。完整归档包含隐藏记录。删除 App 内的记录不会删除已经导出的文件；历史快照也可能保留旧内容。系统是否备份 App 数据取决于设备设置。</p></section>
-<section><h2>反馈与网页</h2><p>你主动发来邮件时，开发者会收到你的邮箱地址和邮件内容，用来处理反馈。隐私咨询或删除来信请求，可发至 <a href="mailto:aalink0524@gamil.com">aalink0524@gamil.com</a>。本支持网站不使用分析脚本；托管服务可能处理访问日志。政策更新会发布在本页。</p></section>
-<footer>巢集 · 隐私政策</footer>
-</main></body>
+<body>
+<main>
+  <header>
+    <a class="brand" href="./" data-local-page>
+      <img src="mark.png" alt="物刻 Wuke 图标" width="36" height="36">
+      <span data-lang="zh">物刻</span>
+      <span data-lang="en">Wuke</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="./" data-local-page>
+        <span data-lang="zh">技术支持</span>
+        <span data-lang="en">Support</span>
+      </a>
+      <a href="privacy.html" data-local-page aria-current="page">
+        <span data-lang="zh">隐私政策</span>
+        <span data-lang="en">Privacy</span>
+      </a>
+      <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch language">EN</button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="badge">
+      <span class="badge-dot" aria-hidden="true"></span>
+      <span data-lang="zh">Data Not Collected · 不收集个人数据</span>
+      <span data-lang="en">Data Not Collected</span>
+    </div>
+
+    <h1 data-lang="zh">隐私政策</h1>
+    <h1 data-lang="en">Privacy Policy</h1>
+
+    <p class="lead" data-lang="zh">
+      物刻（Wuke）不要求注册账号，不投放广告，不接入任何第三方统计或追踪 SDK，也不自建开发者服务器。你的物品记录默认只保存在你的设备本机上。
+    </p>
+    <p class="lead" data-lang="en">
+      Wuke requires no account, displays no ads, embeds no third-party analytics or tracking SDKs, and operates no developer servers. Your records stay on your device by default.
+    </p>
+
+    <div class="meta-row">
+      <span data-lang="zh">应用名称：物刻（Wuke）</span>
+      <span data-lang="en">App: Wuke (物刻)</span>
+      <span data-lang="zh">生效及最近更新：2026-12-30</span>
+      <span data-lang="en">Effective &amp; Last Updated: December 30, 2026</span>
+    </div>
+
+    <!-- At-a-glance Summary matching App Store Privacy Label -->
+    <div class="summary-card" role="region" aria-label="Privacy summary">
+      <div class="summary-row">
+        <span class="summary-key" data-lang="zh">开发者收集的个人数据</span>
+        <span class="summary-key" data-lang="en">Personal data collected by developer</span>
+        <span class="summary-val is-positive" data-lang="zh">无（不收集）</span>
+        <span class="summary-val is-positive" data-lang="en">None</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-key" data-lang="zh">广告与跨应用追踪</span>
+        <span class="summary-key" data-lang="en">Ads &amp; cross-app tracking</span>
+        <span class="summary-val is-positive" data-lang="zh">无</span>
+        <span class="summary-val is-positive" data-lang="en">None</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-key" data-lang="zh">默认数据存储位置</span>
+        <span class="summary-key" data-lang="en">Default storage location</span>
+        <span class="summary-val" data-lang="zh">仅保存在你的设备本机</span>
+        <span class="summary-val" data-lang="en">On-device only</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-key" data-lang="zh">可选云同步</span>
+        <span class="summary-key" data-lang="en">Optional cloud sync</span>
+        <span class="summary-val" data-lang="zh">个人 Apple 私有 iCloud（开发者不可见）</span>
+        <span class="summary-val" data-lang="en">Your private iCloud (invisible to us)</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-key" data-lang="zh">应用内购买与恢复</span>
+        <span class="summary-key" data-lang="en">In-app purchases &amp; restore</span>
+        <span class="summary-val" data-lang="zh">由 Apple StoreKit 处理（一次性买断）</span>
+        <span class="summary-val" data-lang="en">Apple StoreKit (one-time purchase)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Policy Sections -->
+  <div class="section-label">
+    <span data-lang="zh">政策正文</span>
+    <span data-lang="en">Policy Details</span>
+  </div>
+
+  <div class="cards">
+    <section class="card">
+      <div class="card-eyebrow">SECTION 01</div>
+      <h2 data-lang="zh">数据不收集声明与纯本机处理</h2>
+      <h2 data-lang="en">Zero Data Collection &amp; On-Device Processing</h2>
+      <div data-lang="zh">
+        <p>你在物刻中记录的物品、心愿、使用刻痕、成本流水、照片、票据附件、分类与偏好设置，默认均仅保存在你的设备本地沙盒中。我们不建立账号体系，不维护自有后台服务器，也不会向开发者或任何第三方上传你的记录。</p>
+        <p>订单与商品截图文字识别（OCR）、图片裁剪与抠图、单品物刻档案卡生成，以及在你主动点击粘贴后进行的商品口令解析，<strong>全部在设备本机完成</strong>，不涉及任何云端 AI 或外部解析接口。</p>
+      </div>
+      <div data-lang="en">
+        <p>Your items, wishes, tally marks, cost entries, photos, receipts, categories, and preferences are stored solely in your device's local sandbox by default. Wuke has no user accounts, no developer backend, and never transmits your records to us or any third party.</p>
+        <p>Order screenshot OCR, image cropping and background removal, archive card rendering, and explicit clipboard/link parsing are performed <strong>entirely on-device</strong> without calling external APIs.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-eyebrow">SECTION 02</div>
+      <h2 data-lang="zh">系统权限说明与撤回方式</h2>
+      <h2 data-lang="en">System Permissions &amp; Control</h2>
+      <div data-lang="zh">
+        <p>物刻仅在你主动使用对应功能时申请必要权限：</p>
+        <ul class="clean-list">
+          <li><strong>相机 / 相册</strong>：用于拍摄或选取物品照片、票据附件及订单截图识别。</li>
+          <li><strong>本地通知提醒</strong>：用于保修到期或周期续费的本机提醒，不经由远程推送服务器。</li>
+          <li><strong>面容 ID / 触控 ID</strong>：仅用于解锁应用隐私锁与隐藏库。物刻只接收系统返回的验证成功/失败结果，不读取也不存储你的生物特征数据。</li>
+          <li><strong>剪贴板粘贴</strong>：物刻绝不会在后台或启动时静默读取剪贴板，仅在你显式点击「粘贴」按钮时读取一次。</li>
+        </ul>
+        <div class="inline-note">你可随时前往 iOS「系统设置 → 物刻」关闭或修改上述任意权限，不会影响其他纯本机功能。</div>
+      </div>
+      <div data-lang="en">
+        <p>Wuke requests system permissions only when you invoke a related feature:</p>
+        <ul class="clean-list">
+          <li><strong>Camera &amp; Photos</strong>: To capture or pick item photos, receipts, and screenshots for on-device OCR.</li>
+          <li><strong>Local Notifications</strong>: For on-device warranty and renewal reminders without remote push servers.</li>
+          <li><strong>Face ID / Touch ID</strong>: Used strictly to unlock App Lock and the hidden vault. Wuke only receives a pass/fail result from iOS and never accesses biometric data.</li>
+          <li><strong>Pasteboard</strong>: Wuke never silently reads the clipboard on launch or in the background; it only reads when you explicitly tap Paste.</li>
+        </ul>
+        <div class="inline-note">You may grant or revoke any permission at any time in <strong>iOS Settings → Wuke</strong>.</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-eyebrow">SECTION 03</div>
+      <h2 data-lang="zh">可选的 Apple 私有 iCloud 同步</h2>
+      <h2 data-lang="en">Optional Private iCloud Sync</h2>
+      <div data-lang="zh">
+        <p>物刻不会在你开启「iCloud 同步」前联系 Apple 验证私有库权限。你主动开启后，物刻会先验证权限，再按你的同步设置将记录、照片（含编辑前原图）与凭证原件同步到<strong>你个人 Apple 账户下的私有 iCloud 容器</strong>。</p>
+        <p>该空间受 Apple 账户安全机制保护，开发者无法访问、浏览或导出你的任何同步内容。你可以随时关闭同步（关闭不会删除本机已有记录），或在系统设置中关闭物刻的 iCloud 权限。手动打开外部商品链接时，网址会直接交给系统浏览器处理。</p>
+      </div>
+      <div data-lang="en">
+        <p>Wuke contacts Apple to verify access only after you choose to enable <strong>iCloud Sync</strong>. After verification, records, photos (including pre-crop originals), and original receipts sync according to your settings to your <strong>private iCloud database</strong> tied to your Apple Account.</p>
+        <p>The developer cannot access, view, or export anything in your private iCloud database. You can disable sync at any time without deleting local data. When you explicitly choose to open a saved web link, it is handed off to your system browser.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-eyebrow">SECTION 04</div>
+      <h2 data-lang="zh">桌面小组件、分享扩展与快捷指令</h2>
+      <h2 data-lang="en">Widgets, Share Extension &amp; Shortcuts</h2>
+      <div data-lang="zh">
+        <p>主应用与桌面小组件、系统分享扩展及快捷指令之间，仅通过你设备本机的系统共享空间传递展示摘要、计次增量与待导入草稿，不经过任何外部服务器。隐藏库中的记录绝不会进入小组件。</p>
+      </div>
+      <div data-lang="en">
+        <p>Communication between Wuke, its widgets, share extension, and Shortcuts happens strictly through your device’s local shared storage without external servers. Hidden vault items are never exposed to widgets.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-eyebrow">SECTION 05</div>
+      <h2 data-lang="zh">应用内购买与恢复</h2>
+      <h2 data-lang="en">In-App Purchases &amp; Restore</h2>
+      <div data-lang="zh">
+        <p>物刻提供一次性买断的「永久解锁」（非消耗型项目，无订阅）。查看价格、付款、恢复购买与退款均由 Apple App Store 服务处理。物刻仅通过 StoreKit 核验解锁状态，不获取你的姓名、账单地址或银行卡信息。</p>
+      </div>
+      <div data-lang="en">
+        <p>Wuke offers a one-time non-consumable Lifetime Unlock with no subscription. Pricing, payment, restore, and refunds are processed directly by Apple's App Store. Wuke verifies entitlement via StoreKit and never receives payment card or billing details.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-eyebrow">SECTION 06</div>
+      <h2 data-lang="zh">数据留存、导出与彻底删除</h2>
+      <h2 data-lang="en">Data Retention, Export &amp; Deletion</h2>
+      <div data-lang="zh">
+        <p>因为我们不持有你的账户或云端数据，你对所有数据的留存与删除拥有 100% 的控制权：</p>
+        <ul class="clean-list">
+          <li><strong>应用内删除</strong>：可随时删除单条物品、心愿、附件或「我的 → 备份与恢复 → 恢复覆盖前的版本」中的历史快照。</li>
+          <li><strong>清除本机全部数据</strong>：卸载物刻即可移除设备本地沙盒中的全部记录、照片与覆盖前快照。</li>
+          <li><strong>清除 iCloud 同步数据</strong>：前往 iOS「系统设置 → Apple 账户 → iCloud → 管理储存空间 → 物刻」即可删除云端副本。</li>
+          <li><strong>导出文件</strong>：你在应用外自行保存的 ZIP / JSON 备份文件由你保管，不受应用内删除影响。</li>
+        </ul>
+      </div>
+      <div data-lang="en">
+        <p>Because we hold no accounts or copies of your data, you retain 100% control over retention and deletion:</p>
+        <ul class="clean-list">
+          <li><strong>In-app deletion</strong>: Delete individual items, wishes, attachments, or snapshots under <em>Me → Backup &amp; Restore → Restore Previous Version</em> anytime.</li>
+          <li><strong>Delete all local data</strong>: Uninstall Wuke to permanently remove all local records, photos, and snapshots.</li>
+          <li><strong>Delete iCloud data</strong>: Remove cloud data via <em>iOS Settings → Apple Account → iCloud → Manage Storage → Wuke</em>.</li>
+          <li><strong>Exported backups</strong>: Any ZIP or JSON files you exported outside the app remain solely under your control.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-eyebrow">SECTION 07</div>
+      <h2 data-lang="zh">儿童隐私保护</h2>
+      <h2 data-lang="en">Children's Privacy</h2>
+      <div data-lang="zh">
+        <p>物刻不收集任何年龄段用户（包括 13 周岁或 14 周岁以下儿童）的个人信息，也不包含社交、评论或个性化广告内容。</p>
+      </div>
+      <div data-lang="en">
+        <p>Wuke does not collect personal information from anyone, including children under 13 (or the applicable age in your jurisdiction), and contains no social features or personalized ads.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-eyebrow">SECTION 08</div>
+      <h2 data-lang="zh">反馈来信、本网站声明与联系我们</h2>
+      <h2 data-lang="en">Support Emails, This Website &amp; Contact</h2>
+      <div data-lang="zh">
+        <p>当你主动通过邮件联系技术支持时，开发者会收到你的邮箱地址和邮件正文，<strong>仅用于定位问题与回复你的咨询</strong>，不会用于营销或共享给第三方。如需删除过往来信记录，请随时来信告知。</p>
+        <p>本支持与隐私网站为纯静态页面，<strong>不使用 Cookie、本地追踪存储、广告或任何第三方分析脚本</strong>；网页托管服务商可能基于网络安全需要保留标准基础访问日志。</p>
+        <p>若本隐私政策未来发生更新，我们会在本页发布并更新顶部的「生效及最近更新」日期。隐私相关咨询请联系：<a href="mailto:aalink0524@gmail.com">aalink0524@gmail.com</a>。</p>
+      </div>
+      <div data-lang="en">
+        <p>When you voluntarily email support, we receive your email address and message strictly to <strong>troubleshoot and reply to your inquiry</strong>. We never sell, share, or use it for marketing. Email us anytime to request deletion of past support emails.</p>
+        <p>This static website uses <strong>no cookies, no tracking storage, no ads, and no analytics scripts</strong>. Our hosting provider may process standard server access logs for security and reliability.</p>
+        <p>Any future updates will be posted on this page with an updated effective date. For privacy questions, contact <a href="mailto:aalink0524@gmail.com">aalink0524@gmail.com</a>.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <span>
+      <span data-lang="zh">物刻 · 隐私政策</span>
+      <span data-lang="en">Wuke · Privacy Policy</span>
+    </span>
+    <nav aria-label="Footer links">
+      <a href="./" data-local-page>
+        <span data-lang="zh">技术支持</span>
+        <span data-lang="en">Support</span>
+      </a>
+      <a href="mailto:aalink0524@gmail.com">aalink0524@gmail.com</a>
+    </nav>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var html = document.documentElement;
+  var langBtn = document.getElementById('lang-toggle');
+
+  function applyLang(lang) {
+    var next = lang === 'en' ? 'en' : 'zh';
+    html.setAttribute('data-active-lang', next);
+    html.setAttribute('lang', next === 'en' ? 'en' : 'zh-CN');
+    langBtn.textContent = next === 'en' ? '中文' : 'EN';
+    document.querySelectorAll('a[data-local-page]').forEach(function (link) {
+      var url = new URL(link.getAttribute('href'), window.location.href);
+      if (next === 'en') url.searchParams.set('lang', 'en');
+      else url.searchParams.delete('lang');
+      link.setAttribute('href', url.href);
+    });
+    document.title = next === 'en' ? 'Privacy Policy · Wuke' : '隐私政策 · 物刻 Wuke';
+  }
+
+  var params = new URLSearchParams(window.location.search);
+  applyLang(params.get('lang') === 'en' ? 'en' : 'zh');
+
+  langBtn.addEventListener('click', function () {
+    var current = html.getAttribute('data-active-lang');
+    var next = current === 'en' ? 'zh' : 'en';
+    var url = new URL(window.location.href);
+    if (next === 'en') url.searchParams.set('lang', 'en');
+    else url.searchParams.delete('lang');
+    history.replaceState(null, '', url.href);
+    applyLang(next);
+  });
+})();
+</script>
+</body>
 </html>

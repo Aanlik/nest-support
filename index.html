@@ -1,30 +1,289 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-active-lang="zh">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="巢集技术支持：联系开发者，了解如何恢复购买、备份和迁移物品记录。">
-<title>技术支持 · 巢集</title>
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="物刻（Wuke）官方技术支持：联系开发者、恢复购买、备份迁移、iCloud 同步与常见问题说明。">
+<title>技术支持 · 物刻 Wuke</title>
 <link rel="icon" href="mark.png">
 <link rel="stylesheet" href="site.css">
 </head>
-<body><main>
-<header>
-<a class="brand" href="./"><img src="mark.png" alt="" width="36" height="36">巢集</a>
-<nav aria-label="相关页面"><a href="privacy.html">隐私政策</a></nav>
-</header>
-<div class="hero">
-<h1>技术支持</h1>
-<p>遇到问题，或者有个好点子？来信时，请告诉我设备型号、系统版本、巢集版本和操作步骤。请不要附上完整备份、购买凭证或未打码的个人信息。</p>
-<a class="mail" href="mailto:aalink0524@gamil.com">aalink0524@gamil.com</a>
-</div>
-<section><h2>换设备时，怎样选对同步方向？</h2><p>支持 iCloud 的版本可在「我的 → 数据管理 → iCloud 同步」比较本机与云端。先核对时间和记录数，再选要保留的版本。旧设备的资料更完整，就在旧设备选「本机覆盖 iCloud」，再在新设备选「iCloud 覆盖本机」。新建的空库也可能时间更晚。若想每次自己选，请在各台设备关掉自动同步。</p><p>覆盖前，执行操作的设备会在本机保存目标端的完整备份。到「我的 → 数据管理 → 覆盖前备份」验证身份后，可恢复或删除。恢复只替换本机，并关闭自动同步。请另行导出重要归档，卸载 App 会丢失应用内备份。</p></section>
-<section><h2>换手机后，怎么恢复永久解锁？</h2>
-<p>使用购买时的 Apple 账户，在「我的 → 永久解锁」轻点「恢复购买」。恢复购买只恢复解锁状态，不会找回记录和照片。</p></section>
-<section><h2>怎么把记录、照片和凭证带到新设备？</h2>
-<p>在「我的 → 数据管理」导出完整归档（ZIP），保存到巢集目录以外。导入会替换新设备上的记录，请先备份新设备上的数据。确认照片和凭证齐全后，再清理旧设备。单独导出的 JSON 不含原件。</p></section>
-<section><h2>在哪里看版本号？</h2>
-<p>打开「我的 → 关于巢集」。如果没有配置系统邮件应用，可复制上面的地址，从常用邮箱发信。</p></section>
-<footer>巢集 · 技术支持</footer>
-</main></body>
+<body>
+<main>
+  <header>
+    <a class="brand" href="./" data-local-page>
+      <img src="mark.png" alt="物刻 Wuke 图标" width="36" height="36">
+      <span data-lang="zh">物刻</span>
+      <span data-lang="en">Wuke</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="./" data-local-page aria-current="page">
+        <span data-lang="zh">技术支持</span>
+        <span data-lang="en">Support</span>
+      </a>
+      <a href="privacy.html" data-local-page>
+        <span data-lang="zh">隐私政策</span>
+        <span data-lang="en">Privacy</span>
+      </a>
+      <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch language">EN</button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="badge">
+      <span class="badge-dot" aria-hidden="true"></span>
+      <span data-lang="zh">iOS · 纯本机物品资产记录</span>
+      <span data-lang="en">iOS · On-Device Item &amp; Cost Ledger</span>
+    </div>
+
+    <h1 data-lang="zh">技术支持</h1>
+    <h1 data-lang="en">Support</h1>
+
+    <p class="lead" data-lang="zh">
+      遇到问题、有功能建议，或想反馈使用体验？欢迎随时写信给我。来信时请尽量附上<strong>设备型号、iOS 版本、物刻版本及操作步骤</strong>；请勿发送完整备份文件、购买凭证原件或未打码的个人信息。
+    </p>
+    <p class="lead" data-lang="en">
+      Running into an issue or have an idea for Wuke? Feel free to email the developer. Please include your <strong>device model, iOS version, Wuke version, and steps to reproduce</strong>. Do not attach raw backup archives, unredacted receipts, or sensitive personal data.
+    </p>
+
+    <div class="cta-row">
+      <a class="btn-primary" href="mailto:aalink0524@gmail.com">
+        <span data-lang="zh">发送邮件</span>
+        <span data-lang="en">Email Support</span>
+      </a>
+      <button id="copy-email" class="btn-secondary" type="button">
+        <span>aalink0524@gmail.com</span>
+      </button>
+      <span id="copy-feedback" class="copy-feedback" role="status" aria-live="polite">
+        <span data-lang="zh">已复制邮箱</span>
+        <span data-lang="en">Copied</span>
+      </span>
+    </div>
+
+    <div class="meta-row">
+      <span data-lang="zh">通常在 1–3 个工作日内回复</span>
+      <span data-lang="en">Typical response: 1–3 business days</span>
+      <span data-lang="zh">支持中文与英文沟通</span>
+      <span data-lang="en">Support available in Chinese &amp; English</span>
+    </div>
+
+    <div class="pillars" aria-label="Core principles">
+      <div class="pillar">
+        <strong data-lang="zh">零广告</strong><span data-lang="zh">绝不打扰</span>
+        <strong data-lang="en">No Ads</strong><span data-lang="en">Zero clutter</span>
+      </div>
+      <div class="pillar">
+        <strong data-lang="zh">高自由</strong><span data-lang="zh">界面随心排</span>
+        <strong data-lang="en">Flexible</strong><span data-lang="en">Tailor your view</span>
+      </div>
+      <div class="pillar">
+        <strong class="pos" data-lang="zh">纯本机</strong><span data-lang="zh">数据归自己</span>
+        <strong class="pos" data-lang="en">Local-First</strong><span data-lang="en">Your data only</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ Section -->
+  <div class="section-label">
+    <span data-lang="zh">常见问题</span>
+    <span data-lang="en">Frequently Asked Questions</span>
+  </div>
+
+  <div class="cards">
+    <details class="faq" open>
+      <summary>
+        <span class="faq-title">
+          <span class="faq-num">01</span>
+          <span data-lang="zh">换设备时，怎样选对 iCloud 同步方向？</span>
+          <span data-lang="en">How do I choose the right iCloud sync direction on a new device?</span>
+        </span>
+        <span class="faq-chevron" aria-hidden="true">+</span>
+      </summary>
+      <div class="faq-body">
+        <div data-lang="zh">
+          <p>请前往「<strong>我的 → iCloud 同步</strong>」比较本机与云端。先核对保存时间与记录数量，再决定保留哪一端。如果旧设备资料更完整，先在旧设备选择「用本机数据替换 iCloud」，再到新设备选择「用 iCloud 数据替换本机」。新建的空库也可能时间较晚；如希望每次手动确认，请在各设备关闭「自动同步」。</p>
+          <p>执行覆盖前，当前设备会在本机保存被替换版本的完整快照。可前往「<strong>我的 → 备份与恢复 → 恢复覆盖前的版本</strong>」验证身份后恢复或删除。恢复仅替换本机并自动关闭自动同步。卸载 App 会清除应用内快照，重要数据请定期额外导出。</p>
+        </div>
+        <div data-lang="en">
+          <p>Go to <strong>Me → iCloud Sync</strong> to compare your device and iCloud. Verify record counts and timestamps before replacing either side. If your older device holds the fuller archive, choose <em>Replace iCloud with This Device</em> there first, then choose <em>Replace This Device with iCloud</em> on the new device. Turn off Automatic Sync if you prefer to confirm each sync manually.</p>
+          <p>Before overwriting, the device saves a full local snapshot of the replaced version. You can restore or delete it under <strong>Me → Backup &amp; Restore → Restore Previous Version</strong> after authentication. Restoring a snapshot changes only this device and turns off Automatic Sync when restoration begins. Snapshots are removed if the app is uninstalled, so export backups regularly.</p>
+        </div>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>
+        <span class="faq-title">
+          <span class="faq-num">02</span>
+          <span data-lang="zh">换手机或重装后，怎么恢复「永久解锁」？</span>
+          <span data-lang="en">How do I restore my Lifetime Unlock purchase?</span>
+        </span>
+        <span class="faq-chevron" aria-hidden="true">+</span>
+      </summary>
+      <div class="faq-body">
+        <div data-lang="zh">
+          <p>物刻的永久解锁为<strong>一次性买断（非消耗型内购），无需订阅续费</strong>。换机或重装后，请登录购买时所用的 Apple 账户，前往「<strong>我的 → 永久解锁</strong>」轻点「<strong>恢复购买</strong>」。</p>
+          <p>恢复购买仅恢复解锁状态，不会找回本机物品记录、照片或凭证。如需迁移数据，请使用 iCloud 同步或完整归档 ZIP。</p>
+        </div>
+        <div data-lang="en">
+          <p>Lifetime Unlock is a <strong>one-time non-consumable purchase with no subscription</strong>. On a new or reinstalled device, sign in with the Apple Account used for purchase, then open <strong>Me → Lifetime Unlock</strong> and tap <strong>Restore Purchases</strong>.</p>
+          <p>Restoring purchases only unlocks unlimited entries; it does not restore local records, photos, or receipts. Use iCloud Sync or a full ZIP archive to migrate your data.</p>
+        </div>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>
+        <span class="faq-title">
+          <span class="faq-num">03</span>
+          <span data-lang="zh">怎么完整导出和导入物品记录、照片与票据？</span>
+          <span data-lang="en">How do I export and import my full archive?</span>
+        </span>
+        <span class="faq-chevron" aria-hidden="true">+</span>
+      </summary>
+      <div class="faq-body">
+        <div data-lang="zh">
+          <p>打开「<strong>我的 → 备份与恢复</strong>」，导出<strong>完整归档（ZIP）</strong>并保存到物刻目录以外的位置（如 iCloud 云盘、个人网盘或电脑）。导入会替换目标设备上的现有记录，请先备份新设备现有数据，并确认照片与凭证齐全后再清理旧设备。</p>
+          <p>单独导出的 JSON 文件仅包含结构化文字数据，不包含照片和票据原件。</p>
+        </div>
+        <div data-lang="en">
+          <p>Open <strong>Me → Backup &amp; Restore</strong> and export a <strong>Full Archive (ZIP)</strong> to a location outside Wuke (such as iCloud Drive or your computer). Importing replaces existing records on the target device, so back up first and verify photos and attachments before wiping your old device.</p>
+          <p>A standalone JSON export contains text records only and excludes photos and original attachments.</p>
+        </div>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>
+        <span class="faq-title">
+          <span class="faq-num">04</span>
+          <span data-lang="zh">桌面小组件、隐私锁与系统权限怎么管理？</span>
+          <span data-lang="en">How do widgets, App Lock, and system permissions work?</span>
+        </span>
+        <span class="faq-chevron" aria-hidden="true">+</span>
+      </summary>
+      <div class="faq-body">
+        <div data-lang="zh">
+          <p>可在「<strong>我的 → 外观与布局 → 桌面小组件设置</strong>」自定义小组件优先展示的物品。开启隐私锁后，小组件不会展示任何金额、名称或隐藏库条目。</p>
+          <p>相机、相册、通知提醒与面容 ID / 触控 ID 均仅在对应功能使用时请求；若误点了不允许，可前往 iOS「<strong>系统设置 → 物刻</strong>」随时重新开启或撤回。</p>
+        </div>
+        <div data-lang="en">
+          <p>Choose pinned items under <strong>Me → Appearance &amp; Layout → Widgets</strong>. When App Lock is enabled, widgets hide amounts, names, and all hidden vault entries.</p>
+          <p>Camera, Photos, Notifications, and Face ID / Touch ID are only requested when you use those features. You can grant or revoke permissions anytime in <strong>iOS Settings → Wuke</strong>.</p>
+        </div>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>
+        <span class="faq-title">
+          <span class="faq-num">05</span>
+          <span data-lang="zh">在哪里查看版本号？怎样处理账单与退款？</span>
+          <span data-lang="en">Where do I find the app version or request a refund?</span>
+        </span>
+        <span class="faq-chevron" aria-hidden="true">+</span>
+      </summary>
+      <div class="faq-body">
+        <div data-lang="zh">
+          <p>打开「<strong>我的 → 关于物刻</strong>」，页面抬头下方即显示当前版本号与构建号。</p>
+          <p>所有付款与退款均由 Apple App Store 直接处理，开发者无法查看或操作你的订单。如需申请退款，请访问 Apple 官方平台 <a href="https://reportaproblem.apple.com" rel="noopener noreferrer">reportaproblem.apple.com</a>。</p>
+        </div>
+        <div data-lang="en">
+          <p>Open <strong>Me → About Wuke</strong> to view the current version and build number below the masthead.</p>
+          <p>All payments and refunds are handled directly by Apple's App Store; developers cannot access or refund orders. To request a refund, visit <a href="https://reportaproblem.apple.com" rel="noopener noreferrer">reportaproblem.apple.com</a>.</p>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- Contact Card -->
+  <div class="section-label">
+    <span data-lang="zh">联系开发者</span>
+    <span data-lang="en">Contact</span>
+  </div>
+  <section class="card">
+    <div class="card-eyebrow">DIRECT EMAIL</div>
+    <h2 data-lang="zh">aalink0524@gmail.com</h2>
+    <h2 data-lang="en">aalink0524@gmail.com</h2>
+    <p data-lang="zh">物刻由独立开发者维护，没有第三方客服外包，也没有商业推广邮件。每一封反馈邮件都会由开发者本人亲自查看并回复。</p>
+    <p data-lang="en">Wuke is built and maintained by an independent developer with no third-party support trackers or marketing lists. Every email is read directly by the developer.</p>
+  </section>
+
+  <footer>
+    <span>
+      <span data-lang="zh">物刻 · 每一笔，都算数</span>
+      <span data-lang="en">Wuke · Every item counts</span>
+    </span>
+    <nav aria-label="Footer links">
+      <a href="privacy.html" data-local-page>
+        <span data-lang="zh">隐私政策</span>
+        <span data-lang="en">Privacy Policy</span>
+      </a>
+      <a href="mailto:aalink0524@gmail.com">aalink0524@gmail.com</a>
+    </nav>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var html = document.documentElement;
+  var langBtn = document.getElementById('lang-toggle');
+  var copyBtn = document.getElementById('copy-email');
+  var feedback = document.getElementById('copy-feedback');
+  var timer = null;
+
+  function applyLang(lang) {
+    var next = lang === 'en' ? 'en' : 'zh';
+    html.setAttribute('data-active-lang', next);
+    html.setAttribute('lang', next === 'en' ? 'en' : 'zh-CN');
+    langBtn.textContent = next === 'en' ? '中文' : 'EN';
+    document.querySelectorAll('a[data-local-page]').forEach(function (link) {
+      var url = new URL(link.getAttribute('href'), window.location.href);
+      if (next === 'en') url.searchParams.set('lang', 'en');
+      else url.searchParams.delete('lang');
+      link.setAttribute('href', url.href);
+    });
+    document.title = next === 'en' ? 'Support · Wuke' : '技术支持 · 物刻 Wuke';
+  }
+
+  var params = new URLSearchParams(window.location.search);
+  applyLang(params.get('lang') === 'en' ? 'en' : 'zh');
+
+  langBtn.addEventListener('click', function () {
+    var current = html.getAttribute('data-active-lang');
+    var next = current === 'en' ? 'zh' : 'en';
+    var url = new URL(window.location.href);
+    if (next === 'en') url.searchParams.set('lang', 'en');
+    else url.searchParams.delete('lang');
+    history.replaceState(null, '', url.href);
+    applyLang(next);
+  });
+
+  copyBtn.addEventListener('click', function () {
+    var email = 'aalink0524@gmail.com';
+    function done(success) {
+      feedback.querySelector('[data-lang="zh"]').textContent = success ? '已复制邮箱' : '复制失败，请手动复制邮箱';
+      feedback.querySelector('[data-lang="en"]').textContent = success ? 'Copied' : 'Copy failed. Please copy the email address manually.';
+      clearTimeout(timer);
+      feedback.classList.add('is-visible');
+      timer = setTimeout(function () { feedback.classList.remove('is-visible'); }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(function () { done(true); }, function () { done(false); });
+    } else {
+      var input = document.createElement('input');
+      input.value = email;
+      document.body.appendChild(input);
+      input.select();
+      var copied = false;
+      try { copied = document.execCommand('copy'); } catch (e) { copied = false; }
+      document.body.removeChild(input);
+      done(copied);
+    }
+  });
+})();
+</script>
+</body>
 </html>
